@@ -1,0 +1,28 @@
+# Archivos que NO se suben a Vercel (reduce tamaño del bundle)
+.venv
+__pycache__
+**/__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.db
+*.db-*
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+auditoria_roles/
+antespdf/
+despuespdf/
+comprobantes_generados/
+capturas_*/
+capturas_uni/
+respaldos/
+.git
+.github
+.vscode
+.idea
+tests/
+referencia diseñomovil/
+*.pdf

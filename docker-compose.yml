@@ -1,0 +1,64 @@
+name: uniflow-demo
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: uniflow:demo
+    container_name: uniflow_app
+    # host network: la app alcanza Ollama en 127.0.0.1:11434 SIN reconfigurarlo
+    # y publica el puerto 8010 directamente en el host (LAN incluida).
+    network_mode: host
+    command:
+      - uvicorn
+      - app:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8010"
+    environment:
+      UNIFLOW_DB_PATH: /data/uniflow.db
+      UNIFLOW_COMPROBANTES_DIR: /data/comprobantes
+      OLLAMA_BASE_URL: http://localhost:11434
+      OLLAMA_MODEL: bonsai-2:2b
+      # Base pública del QR de verificación (la fija demo_up.sh con la URL del túnel;
+      # si está vacía, la app la deriva de X-Forwarded-Host de cada petición).
+      UNIFLOW_VERIFY_BASE_URL: ${UNIFLOW_VERIFY_BASE_URL:-}
+      # Motor de decisiones Jev: se leen del archivo .env del host (no se copian a la imagen).
+      TYPESAFE_API_KEY: ${TYPESAFE_API_KEY:-}
+      TYPESAFE_ENDPOINT: ${TYPESAFE_ENDPOINT:-https://api.typesafe.ai/v1/systemone}
+      TYPESAFE_MODEL: ${TYPESAFE_MODEL:-jev-latest}
+      UNIFLOW_JEV_ENABLED: ${UNIFLOW_JEV_ENABLED:-1}
+    volumes:
+      - uniflow_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/', timeout=4)"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: uniflow_tunnel
+    # Mismo modo host para que "localhost:8010" apunte al servicio app.
+    network_mode: host
+    command:
+      - tunnel
+      - --no-autoupdate
+      - --url
+      - http://localhost:8010
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  uniflow_data:
+    name: uniflow_data

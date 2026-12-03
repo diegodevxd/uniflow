@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <meta name="theme-color" content="#f7f9f8" />
+  <meta name="description" content="UniFlow: plataforma de servicios escolares con IA local privada, pagos SPEI, trámites en tiempo real y verificación pública con QR y SHA-256." />
+  <title>UniFlow: servicios escolares con IA local privada</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="stylesheet" href="/static/styles.css?v=11" />
+</head>
+<body class="web-mode">
+  <a class="skip-link" href="#main-content">Ir al contenido</a>
+  <!-- Sprite SVG estilo Lucide (MIT, trazo 1.75, 100% local) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="icon-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="icon-file-check" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="icon-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></symbol>
+    <symbol id="icon-dollar" viewBox="0 0 24 24"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+    <symbol id="icon-message-square" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="icon-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="icon-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="icon-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="icon-bar-chart" viewBox="0 0 24 24"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></symbol>
+    <symbol id="icon-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="icon-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="icon-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+    <symbol id="icon-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="icon-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+    <symbol id="icon-columns" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="icon-unlock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+    <symbol id="icon-pen-tool" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></symbol>
+    <symbol id="icon-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="icon-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    <symbol id="icon-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="icon-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="icon-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+    <symbol id="icon-id-card" viewBox="0 0 24 24"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></symbol>
+    <symbol id="icon-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="icon-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="icon-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  </svg>
+
+  <!-- PANTALLA DE LOGIN (obligatoria antes de mostrar expedientes) -->
+  <section id="login-screen" class="login-screen" data-enter>
+    <div class="login-shell">
+      <div class="login-hero">
+        <div class="login-hero-brand">
+          <div class="login-logo-mark" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+              <rect width="40" height="40" rx="10" fill="#06525c"/>
+              <path d="M20 10L8 16L20 22L32 16L20 10Z" fill="#99f6e4"/>
+              <path d="M12.5 19V25.5C12.5 27.9 15.8 30 20 30C24.2 30 27.5 27.9 27.5 25.5V19L20 22.8L12.5 19Z" fill="#f7f9f8"/>
+              <path d="M30 17V25" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="login-brand-name">UniFlow</span>
+            <span class="login-brand-tag">Gestión Escolar · IA Local</span>
+          </div>
+        </div>
+
+        <h1 class="login-hero-title">Servicios escolares con IA privada que no inventa datos</h1>
+        <p class="login-hero-sub">Control de expedientes, conciliación SPEI, firmas de Rectoría y consultas multiagente sobre servidor propio.</p>
+
+        <div class="login-pillars">
+          <div class="login-pillar">
+            <span class="login-pillar-ico"><svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-shield-check" /></svg></span>
+            <div>
+              <strong>Motor Bonsai sin internet</strong>
+              <span>Los modelos locales responden sin enviar expedientes fuera del plantel</span>
+            </div>
+          </div>
+          <div class="login-pillar">
+            <span class="login-pillar-ico"><svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-check-circle" /></svg></span>
+            <div>
+              <strong>Cifras directas de base de datos</strong>
+              <span>Adeudos, créditos y horas se validan contra registros reales antes de mostrarse</span>
+            </div>
+          </div>
+          <div class="login-pillar">
+            <span class="login-pillar-ico"><svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-file-check" /></svg></span>
+            <div>
+              <strong>Constancias y actas con QR y SHA-256</strong>
+              <span>Cada documento emitido puede validarse públicamente por folio en segundos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="login-hero-actions">
+          <button id="btn-open-verificar" class="login-verify-link" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-qr-code" /></svg>
+            <span>Verificar documento por folio o QR</span>
+            <svg class="ui-icon m-arrow" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-arrow-right" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="login-badge">Acceso institucional</div>
+          <h2>Iniciar sesión</h2>
+          <p>Usa tu matrícula y NIP (alumno) o tu usuario y contraseña (personal).</p>
+        </div>
+
+        <form id="form-login" class="login-form">
+          <div class="sim-field">
+            <label for="login-usuario">Matrícula o Usuario</label>
+            <input id="login-usuario" type="text" placeholder="Ej. matrícula de alumno o usuario" autocomplete="username" required />
+          </div>
+          <div class="sim-field">
+            <label for="login-password">NIP o Contraseña</label>
+            <div class="password-input-wrap">
+              <input id="login-password" type="password" placeholder="Clave de acceso" autocomplete="current-password" required />
+              <button id="btn-toggle-login-pass" class="password-eye-btn" type="button" aria-label="Mostrar u ocultar contraseña">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-eye" /></svg>
+              </button>
+            </div>
+          </div>
+          <div id="login-error" class="login-error" style="display:none;" role="alert" aria-live="assertive"></div>
+          <button id="btn-login-submit" class="navy-pill-btn full-width" type="submit">Entrar al portal</button>
+        </form>
+
+        <p class="login-demo-footnote" role="note">
+          <span class="demo-tag">Modo demostración</span>
+          <span>Credenciales demo documentadas en <code>docs/DEMO_CREDENCIALES.md</code>.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERIFICACIÓN PÚBLICA DE DOCUMENTOS POR QR / FOLIO (sin iniciar sesión) -->
+  <section id="verificar-screen" class="verificar-screen" style="display:none;" aria-label="Verificación pública de documentos">
+    <div class="verificar-shell">
+      <div class="verificar-topbar">
+        <div class="toolbar-brand-mark">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#06525c"/>
+            <path d="M20 10L8 16L20 22L32 16L20 10Z" fill="#99f6e4"/>
+            <path d="M12.5 19V25.5C12.5 27.9 15.8 30 20 30C24.2 30 27.5 27.9 27.5 25.5V19L20 22.8L12.5 19Z" fill="#f7f9f8"/>
+          </svg>
+          <strong>UniFlow · Verificación pública</strong>
+        </div>
+        <button id="btn-verificar-volver" class="outline-pill-btn" type="button">
+          <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-arrow-left" /></svg>
+          <span>Volver al portal</span>
+        </button>
+      </div>
+
+      <div class="verificar-card">
+        <div class="verificar-head">
+          <span class="demo-tag">Registro público SHA-256</span>
+          <h1>Validación de autenticidad por folio o QR</h1>
+          <p>Consulta si una constancia, acta de titulación, liberación de servicio social o recibo SPEI fue emitido por la institución, sin exponer datos personales.</p>
+        </div>
+
+        <form id="form-verificar" class="verificar-form">
+          <div class="sim-field" style="flex:1;margin:0;">
+            <label for="input-verificar-folio">Folio oficial del documento</label>
+            <input id="input-verificar-folio" type="text" placeholder="Ej. TIT-UNI-2026-DEMO04" autocomplete="off" required />
+          </div>
+          <button id="btn-verificar-submit" class="navy-pill-btn" type="submit">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-search" /></svg>
+            <span>Verificar folio</span>
+          </button>
+        </form>
+
+        <div class="verificar-samples">
+          <span class="small-muted">Folios de prueba:</span>
+          <button class="quick-ask-btn btn-verificar-sample" type="button" data-folio="TIT-UNI-2026-DEMO04">TIT-UNI-2026-DEMO04</button>
+          <button class="quick-ask-btn btn-verificar-sample" type="button" data-folio="CONST-UNI-2026-DEMO04">CONST-UNI-2026-DEMO04</button>
+          <button class="quick-ask-btn btn-verificar-sample" type="button" data-folio="SS-UNI-2026-DEMO04">SS-UNI-2026-DEMO04</button>
+        </div>
+
+        <div id="verificar-resultado" class="verificar-resultado" aria-live="polite">
+          <div class="empty-state">
+            <div class="empty-state-ico"><svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-qr-code" /></svg></div>
+            <strong>Ingresa un folio o escanea el código QR del PDF</strong>
+            <span>El sistema consulta <code>GET /api/verificar/{folio}</code> y verifica su vigencia y huella SHA-256.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra superior limpia para escritorio (solo autenticados; opciones admin ocultas al alumno) -->
+  <div id="desktop-toolbar" class="desktop-toolbar" style="display:none;">
+    <div class="toolbar-brand">
+      <span class="toolbar-brand-mark">
+        <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#06525c"/>
+          <path d="M20 10L8 16L20 22L32 16L20 10Z" fill="#99f6e4"/>
+          <path d="M12.5 19V25.5C12.5 27.9 15.8 30 20 30C24.2 30 27.5 27.9 27.5 25.5V19L20 22.8L12.5 19Z" fill="#ffffff"/>
+        </svg>
+        <strong>UniFlow</strong>
+      </span>
+      <span class="toolbar-sep" aria-hidden="true">·</span>
+      <span id="toolbar-role-label" class="toolbar-role-text">Portal Escolar</span>
+      <span id="toolbar-sync-label" class="toolbar-sync-pill" aria-live="polite">Actualizado hace 0 s</span>
+      <button id="btn-refrescar-ahora-top" class="tb-btn tb-refresh-btn" type="button" aria-label="Actualizar datos ahora" title="Actualizar datos ahora">
+        <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-refresh" /></svg>
+        <span>Actualizar</span>
+      </button>
+    </div>
+    <div class="toolbar-actions">
+      <button id="btn-notif-toolbar" class="tb-btn tb-bell-btn" type="button" aria-label="Abrir notificaciones">
+        <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-bell" /></svg>
+        <span>Avisos</span>
+        <span id="badge-notif-toolbar" class="nav-badge nav-badge-bell" style="display:none;">0</span>
+      </button>
+      <button id="btn-vista-bandeja" class="tb-btn staff-only" data-roles="rectoria control_escolar finanzas coordinacion admin docente" type="button" style="display:none;">
+        <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-inbox" /></svg>
+        <span>Pendientes</span>
+        <span id="badge-pendientes-toolbar" class="nav-badge">0</span>
+      </button>
+      <button id="btn-vista-web" class="tb-btn active" type="button">
+        <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-monitor" /></svg>
+        <span>Portal Web</span>
+      </button>
+      <button id="btn-vista-split" class="tb-btn staff-only" data-roles="control_escolar finanzas coordinacion admin docente" type="button" style="display:none;">
+        <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-columns" /></svg>
+        <span>Vista Dividida</span>
+      </button>
+      <button id="btn-vista-movil" class="tb-btn" data-roles="alumno control_escolar finanzas coordinacion admin docente" type="button">
+        <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-smartphone" /></svg>
+        <span>Solo App Móvil</span>
+      </button>
+      <button id="btn-vista-db" class="tb-btn admin-only" type="button" style="display:none;">
+        <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-database" /></svg>
+        <span>Base de Datos</span>
+      </button>
+      <button id="btn-theme-toggle" class="tb-btn" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema claro u oscuro">
+        <svg id="theme-icon-use" class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-moon" /></svg>
+      </button>
+      <button id="btn-reiniciar-top" class="tb-btn reset-only" type="button" style="display:none;">
+        <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-rotate-ccw" /></svg>
+        <span>Reiniciar Demo</span>
+      </button>
+      <button id="btn-logout-top" class="tb-btn" type="button">
+        <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-log-out" /></svg>
+        <span>Salir</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="app-wrapper" class="app-wrapper" style="display:none;">
+    <div class="phone-shell">
+      <!-- CABECERA MÓVIL / MODO COMPACTO -->
+      <header class="uni-header">
+        <div class="uni-header-spacer"></div>
+        <div class="uni-logo" aria-label="UniFlow Sistema Universitario">
+          <svg width="210" height="44" viewBox="0 0 260 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="7" width="40" height="40" rx="10" fill="#06525c"/>
+            <path d="M26 16L13 22.5L26 29L39 22.5L26 16Z" fill="#99f6e4"/>
+            <path d="M17.5 26V33.5C17.5 36.2 21.3 38.5 26 38.5C30.7 38.5 34.5 36.2 34.5 33.5V26L26 30.2L17.5 26Z" fill="#ffffff"/>
+            <path d="M37 23.5V33" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
+            <text x="56" y="26" font-family="Onest, Inter, sans-serif" font-size="14" font-weight="700" fill="currentColor" letter-spacing="0.3">UNIFLOW</text>
+            <text x="56" y="39" font-family="Onest, Inter, sans-serif" font-size="8.2" font-weight="600" fill="#355d63" letter-spacing="0.6">CAMPUS DIGITAL · SERVICIOS ESCOLARES</text>
+          </svg>
+        </div>
+        <button id="btn-notif-bell" class="notif-bell-btn" type="button" aria-label="Abrir notificaciones">
+          <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-bell" /></svg>
+          <span id="badge-notif-header" class="nav-badge notif-bell-badge" style="display:none;">0</span>
+        </button>
+        <button id="btn-menu" class="hamburger-btn" type="button" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </header>
+
+      <!-- BARRA DE SESIÓN ACTIVA -->
+      <div class="active-account-bar" aria-label="Sesión activa">
+        <div class="active-account-info">
+          <span class="active-user-icon"><svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-user" /></svg> <strong id="active-student-name">—</strong></span>
+          <span id="active-student-mat" class="account-mat-pill">—</span>
+          <span id="active-user-role-pill" class="account-mat-pill account-role-pill">alumno</span>
+        </div>
+        <div class="active-account-right">
+          <div id="account-quick-pills" class="account-quick-pills staff-only" data-roles="control_escolar finanzas coordinacion admin" role="group" aria-label="Cambiar alumno" style="display:none;"></div>
+          <button id="btn-logout-bar" class="account-pill" type="button">Salir</button>
+        </div>
+      </div>
+
+      <!-- MENÚ LATERAL (SIDEBAR EN ESCRITORIO / DRAWER EN MÓVIL) -->
+      <div id="drawer-backdrop" class="drawer-backdrop"></div>
+      <aside id="uni-drawer" class="uni-drawer" aria-hidden="true">
+        <div class="drawer-profile">
+          <div class="drawer-profile-kicker">Expediente activo</div>
+          <p><strong>Nombre:</strong> <span id="drawer-nombre">—</span></p>
+          <p><strong>Matrícula:</strong> <span id="drawer-matricula">—</span></p>
+          <p><strong>Periodo:</strong> <span id="drawer-periodo">—</span></p>
+          <p><strong>Grado:</strong> <span id="drawer-grado">—</span></p>
+          <p><strong>Carrera:</strong> <span id="drawer-carrera">—</span></p>
+        </div>
+
+        <nav class="drawer-nav" aria-label="Menú principal">
+          <button class="drawer-link" data-nav="view-bandeja" data-roles="rectoria control_escolar finanzas coordinacion admin docente" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-inbox" /></svg>
+            <span class="drawer-link-text">Bandeja de Pendientes</span>
+            <span id="badge-pendientes-drawer" class="nav-badge">0</span>
+          </button>
+          <button class="drawer-link" data-nav="view-inicio" data-roles="alumno docente control_escolar finanzas coordinacion admin" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-home" /></svg>
+            <span class="drawer-link-text">Inicio y Horario</span>
+          </button>
+          <button class="drawer-link" data-nav="view-tramites" data-roles="alumno control_escolar finanzas coordinacion admin" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-folder" /></svg>
+            <span class="drawer-link-text">Mis Trámites</span>
+            <span id="badge-tramites-drawer" class="nav-badge" style="display:none;">0</span>
+          </button>
+          <button class="drawer-link" data-nav="view-calificaciones" data-roles="alumno docente control_escolar finanzas coordinacion admin" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-file-text" /></svg>
+            <span class="drawer-link-text">Calificaciones</span>
+          </button>
+          <button class="drawer-link" data-nav="view-finanzas" data-roles="alumno control_escolar finanzas coordinacion admin" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-wallet" /></svg>
+            <span class="drawer-link-text">Finanzas y Pagos</span>
+          </button>
+          <button class="drawer-link" data-nav="view-constancias" data-roles="alumno control_escolar finanzas coordinacion admin" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-file-check" /></svg>
+            <span class="drawer-link-text">Constancias y Servicios</span>
+          </button>
+          <button class="drawer-link" data-nav="view-notificaciones" data-roles="alumno docente control_escolar finanzas coordinacion admin" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-bot" /></svg>
+            <span class="drawer-link-text">Asistente IA y Avisos</span>
+            <span id="badge-notif-drawer" class="nav-badge nav-badge-bell" style="display:none;">0</span>
+          </button>
+          <button class="drawer-link staff-only" data-nav="view-alta-alumno" data-roles="control_escolar coordinacion admin" type="button" style="display:none;">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-user-plus" /></svg>
+            <span class="drawer-link-text">Alta de alumno</span>
+          </button>
+          <button class="drawer-link staff-only" data-nav="view-caja" data-roles="finanzas coordinacion admin" type="button" style="display:none;">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-banknote" /></svg>
+            <span class="drawer-link-text">Cobrar en caja</span>
+          </button>
+          <button class="drawer-link staff-only" data-nav="view-corte" data-roles="finanzas coordinacion admin" type="button" style="display:none;">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-bar-chart" /></svg>
+            <span class="drawer-link-text">Corte del día</span>
+          </button>
+        </nav>
+
+        <div id="drawer-staff-controls" class="drawer-extra staff-only" data-roles="control_escolar finanzas coordinacion admin" style="display:none;">
+          <label for="select-alumno-drawer">Expediente en foco (Personal):</label>
+          <select id="select-alumno-drawer"></select>
+          <button id="btn-drawer-reiniciar" class="drawer-reset-btn reset-only" type="button" style="display:none;">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-rotate-ccw" /></svg>
+            Reiniciar demo
+          </button>
+        </div>
+
+        <div class="drawer-extra">
+          <button id="btn-drawer-logout" class="drawer-reset-btn" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-log-out" /></svg>
+            Cerrar sesión
+          </button>
+        </div>
+
+        <div class="drawer-footer">
+          <small>IA local privada · Cero alucinaciones</small>
+          <strong>UNIFLOW · CAMPUS DIGITAL</strong>
+        </div>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main id="main-content" class="uni-content">
+        <div id="global-action-banner" class="global-action-banner" style="display:none;" role="status" aria-live="polite"></div>
+
+        <!-- VISTA 0: BANDEJA DE PENDIENTES POR ROL (incluye vista exclusiva de Rectoría) -->
+        <section id="view-bandeja" class="uni-view" data-roles="rectoria control_escolar finanzas coordinacion admin docente">
+          <div class="bandeja-top-head">
+            <h1 id="bandeja-view-title" class="uni-section-title">Bandeja de pendientes</h1>
+            <span id="bandeja-sync-chip" class="sync-chip">Actualizado hace 0 s</span>
+          </div>
+          <div id="bandeja-hero-card" class="bandeja-hero-card"></div>
+          <div class="bandeja-controls-row">
+            <label for="input-buscar-bandeja" class="sr-only">Buscar alumno por nombre o matrícula</label>
+            <div class="search-input-wrap">
+              <svg class="ui-icon search-input-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-search" /></svg>
+              <input id="input-buscar-bandeja" type="search" class="bandeja-search-input" placeholder="Buscar alumno por nombre, matrícula o trámite..." />
+            </div>
+          </div>
+          <div id="bandeja-filtros" class="bandeja-filtros" role="tablist" aria-label="Filtrar pendientes"></div>
+          <div id="bandeja-cards-list" class="bandeja-cards-list"></div>
+        </section>
+
+        <!-- VISTA 1: INICIO (HORARIO INSTANTÁNEO) -->
+        <section id="view-inicio" class="uni-view active" data-roles="alumno docente control_escolar finanzas coordinacion admin">
+          <div class="bandeja-top-head">
+            <h1 class="uni-section-title">Horario y resumen</h1>
+            <div class="head-actions-row">
+              <span id="inicio-sync-chip" class="sync-chip">Actualizado hace 0 s</span>
+              <button id="btn-inicio-refrescar" class="outline-pill-btn btn-touch-lg" type="button">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-refresh" /></svg>
+                Actualizar ahora
+              </button>
+            </div>
+          </div>
+          <div class="speed-badge">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-shield-check" /></svg>
+            Expediente actualizado · Sesión institucional segura
+          </div>
+          <div id="home-kpi-strip" class="home-kpi-strip"></div>
+          <div id="home-summary-banner" class="home-summary-banner"></div>
+
+          <div class="soft-card staff-only" data-roles="control_escolar finanzas coordinacion admin" style="display:none;margin-bottom:12px;">
+            <strong style="display:block;margin-bottom:8px;font-size:1rem;">Acciones de ventanilla</strong>
+            <div class="btn-row" style="flex-wrap:wrap;">
+              <button class="navy-pill-btn btn-touch-lg" data-ir-vista="view-alta-alumno" data-roles="control_escolar coordinacion admin" type="button">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-user-plus" /></svg>
+                Alta de alumno
+              </button>
+              <button class="navy-pill-btn btn-touch-lg" data-ir-vista="view-caja" data-roles="finanzas coordinacion admin" type="button">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-banknote" /></svg>
+                Cobrar en caja
+              </button>
+              <button class="outline-pill-btn btn-touch-lg" data-ir-vista="view-corte" data-roles="finanzas coordinacion admin" type="button">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-bar-chart" /></svg>
+                Corte del día
+              </button>
+            </div>
+          </div>
+
+          <div class="horario-card">
+            <div class="horario-head">
+              <div>
+                <div class="horario-uni">UNIFLOW · CAMPUS DIGITAL</div>
+                <div id="horario-meta-line" class="horario-meta">—</div>
+              </div>
+              <div class="horario-doc">
+                <span id="horario-clave">Clave: —</span>
+                <span id="horario-grupo" class="grupo-pill">—</span>
+              </div>
+            </div>
+
+            <div class="horario-table-wrap">
+              <table class="horario-table" aria-label="Horario semanal de clases">
+                <thead>
+                  <tr>
+                    <th scope="col">Hora</th>
+                    <th scope="col">Lu</th>
+                    <th scope="col">Ma</th>
+                    <th scope="col">Mi</th>
+                    <th scope="col">Ju</th>
+                    <th scope="col">Vi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-horario"></tbody>
+              </table>
+            </div>
+            <div id="horario-mobile-days" class="horario-mobile-days" aria-label="Horario por día"></div>
+            <div class="horario-foot">
+              <span id="horario-inicio">—</span>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <button id="btn-pdf-boleta-inicio" type="button" class="link-lime" style="background:none;border:none;cursor:pointer;padding:0;">
+                  <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-download" /></svg>
+                  Boleta PDF
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="control-grupos-card" class="soft-card admin-only" style="display:none;margin-top:12px;"></div>
+          <div id="docente-grupos-card" class="soft-card" style="display:none;margin-top:12px;"></div>
+
+          <div class="soft-card assistant-promo">
+            <div>
+              <h3>¿Necesitas ayuda con un pago, boleta o titulación?</h3>
+              <p>Consulta al asistente multiagente con IA privada sobre tu expediente.</p>
+            </div>
+            <div class="btn-row">
+              <button id="btn-ir-asistente" class="navy-pill-btn" type="button">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-bot" /></svg>
+                Hablar con Asistente
+              </button>
+              <button id="btn-ir-guia-agentes" class="outline-pill-btn" type="button">
+                Ver arquitectura de agentes
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-arrow-right" /></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA 2: CALIFICACIONES -->
+        <section id="view-calificaciones" class="uni-view" data-roles="alumno docente control_escolar finanzas coordinacion admin">
+          <h1 class="uni-section-title">Plan cuatrimestral</h1>
+
+          <div id="cuatri-squares" class="cuatri-squares"></div>
+
+          <div class="materia-header-row">
+            <span>Materia</span>
+            <span>Calificación</span>
+          </div>
+
+          <div id="lista-materias" class="materias-list"></div>
+
+          <div class="btn-row" style="margin-top: 14px;">
+            <button id="btn-descargar-boleta" class="navy-pill-btn full-width" type="button">
+              <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-download" /></svg>
+              Descargar Boleta Oficial en PDF
+            </button>
+          </div>
+        </section>
+
+        <!-- VISTA 3: FINANZAS -->
+        <section id="view-finanzas" class="uni-view" data-roles="alumno control_escolar finanzas coordinacion admin">
+          <h1 id="finanzas-view-title" class="uni-section-title">Mis finanzas</h1>
+
+          <div id="finanzas-resumen-card" class="finanzas-hero-card"></div>
+
+          <div class="info-note-card">
+            <div class="note-card-head">
+              <span class="demo-tag">Modo demostración</span>
+              <strong>Validación bancaria SPEI</strong>
+            </div>
+            <p>El pago en línea valida el monto neto exacto, la cuenta CLABE de 18 dígitos y que la clave de rastreo del banco (CEP) sea única.</p>
+          </div>
+
+          <h2 class="sub-heading">Historial de Cuatrimestres</h2>
+          <div id="lista-pagos" class="pagos-list"></div>
+
+          <h2 class="sub-heading">Becas y Descuentos</h2>
+          <div id="card-becas" class="soft-card"></div>
+        </section>
+
+        <!-- VISTA 3B: MIS TRÁMITES (LÍNEA DE TIEMPO CLARA) -->
+        <section id="view-tramites" class="uni-view" data-roles="alumno control_escolar finanzas coordinacion admin">
+          <div class="bandeja-top-head">
+            <h1 class="uni-section-title">Mis trámites</h1>
+            <div class="head-actions-row">
+              <span id="tramites-sync-chip" class="sync-chip">Actualizado hace 0 s</span>
+              <button id="btn-tramites-refrescar" class="outline-pill-btn btn-touch-lg" type="button">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-refresh" /></svg>
+                Actualizar ahora
+              </button>
+              <button id="btn-tramites-nueva-const" class="navy-pill-btn" style="padding:8px 14px;min-height:44px;" type="button">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-plus" /></svg>
+                Pedir Constancia
+              </button>
+            </div>
+          </div>
+          <div class="info-note-card">
+            <strong>¿Cómo avanza tu constancia o trámite?</strong>
+            <p>1. Envías tu solicitud · 2. Revisa Control Escolar (aprox. 1 día hábil) · 3. Firma electrónica de Rectoría · 4. Lista para descarga en PDF.</p>
+          </div>
+          <div id="lista-mis-tramites" class="tramites-timeline-list"></div>
+        </section>
+
+        <!-- VISTA 4: CONSTANCIAS, SERVICIO SOCIAL, EVIDENCIAS Y TITULACIÓN -->
+        <section id="view-constancias" class="uni-view" data-roles="alumno control_escolar finanzas coordinacion admin">
+          <h1 class="uni-section-title">Constancias y servicios</h1>
+
+          <button id="btn-nueva-constancia" class="navy-pill-btn full-width" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-plus" /></svg>
+            Solicitar Nueva Constancia (Gratuita)
+          </button>
+
+          <div id="lista-constancias" class="constancias-list"></div>
+
+          <h2 class="sub-heading">Evidencias y Documentos (Imagen)</h2>
+          <div class="soft-card">
+            <form id="form-subir-captura" data-roles="alumno control_escolar coordinacion admin" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="captura-select-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <select id="cap-tipo" class="ui-select">
+                  <option value="Evidencia Servicio Social">Evidencia Servicio Social</option>
+                  <option value="Comprobante SPEI">Comprobante SPEI</option>
+                  <option value="Boleta / Documento">Boleta / Documento</option>
+                  <option value="Documento Expediente">Documento Expediente</option>
+                </select>
+                <select id="cap-checklist" class="ui-select">
+                  <option value="">Sin vincular a checklist</option>
+                  <option value="ACTA_NACIMIENTO">Acta de Nacimiento</option>
+                  <option value="CURP">CURP</option>
+                  <option value="CERTIFICADO_BACHILLERATO">Certificado de Bachillerato / Preparatoria</option>
+                  <option value="COMPROBANTE_DOMICILIO">Comprobante de Domicilio</option>
+                  <option value="IDENTIFICACION">Identificación Oficial</option>
+                </select>
+              </div>
+              <input id="cap-notas" type="text" maxlength="200" placeholder="Notas breves..." class="ui-input" />
+              <input id="cap-archivo" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" style="font-size:0.82rem;" required />
+              <button id="btn-subir-captura" class="outline-pill-btn" type="submit">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-upload" /></svg>
+                Subir Evidencia (PNG/JPG/WEBP)
+              </button>
+            </form>
+            <div id="lista-capturas" style="margin-top:8px;"></div>
+          </div>
+
+          <h2 class="sub-heading">Servicio Social en Línea</h2>
+          <div id="card-servicio-social" class="soft-card"></div>
+
+          <h2 class="sub-heading">Titulación Directa ($0.00 Pago Extra)</h2>
+          <div id="card-titulacion" class="soft-card"></div>
+
+          <h2 class="sub-heading">Revisión Documental del Expediente</h2>
+          <div id="card-expediente-docs" class="soft-card"></div>
+
+          <h2 class="sub-heading">Credencial Escolar</h2>
+          <div id="card-credencial" class="soft-card"></div>
+
+          <h2 class="sub-heading">Exámenes Extraordinarios</h2>
+          <div id="card-extraordinarios" class="soft-card"></div>
+
+          <h2 class="sub-heading">Bajas y Reinscripción</h2>
+          <div id="card-bajas-reinscripcion" class="soft-card"></div>
+        </section>
+
+        <!-- VISTA 5: NOTIFICACIONES + ASISTENTE MULTIAGENTE -->
+        <section id="view-notificaciones" class="uni-view" data-roles="alumno docente control_escolar finanzas coordinacion admin">
+          <h1 class="uni-section-title">Asistente multiagente y avisos</h1>
+
+          <div class="soft-card chat-container">
+            <div class="chat-top-row">
+              <div class="chat-header-title">
+                <div class="chat-title-line">
+                  <span class="chat-avatar-badge" aria-hidden="true">
+                    <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-bot" /></svg>
+                  </span>
+                  <div>
+                    <strong>Asistente Escolar Multiagente</strong>
+                    <div class="small-muted">Solo lectura sobre tu expediente · Respuestas verificadas</div>
+                  </div>
+                </div>
+              </div>
+              <span class="ai-local-badge" title="Procesamiento privado en servidor local sin envío de datos a la nube">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-shield-check" /></svg>
+                IA local · Bonsai · sin internet
+              </span>
+            </div>
+
+            <div class="quick-asks">
+              <button class="quick-ask-btn" type="button" data-prompt="¿Cómo pago mi cuatrimestre?">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-credit-card" /></svg>
+                ¿Cómo pago mi cuatrimestre?
+              </button>
+              <button class="quick-ask-btn" type="button" data-prompt="Verifica mis pagos de cuatrimestres y dime si tengo algún adeudo.">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-clipboard" /></svg>
+                ¿Debo algún pago?
+              </button>
+              <button class="quick-ask-btn" type="button" data-prompt="Consulta mis calificaciones del cuatrimestre actual.">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-file-text" /></svg>
+                Ver mis calificaciones
+              </button>
+              <button class="quick-ask-btn" type="button" data-prompt="¿Cuántas horas de servicio social llevo registradas?">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-users" /></svg>
+                ¿Cómo va mi servicio social?
+              </button>
+              <button class="quick-ask-btn" type="button" data-prompt="¿Qué me falta para poder titularme sin pago extra?">
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-graduation-cap" /></svg>
+                ¿Qué falta para titularme?
+              </button>
+            </div>
+
+            <div id="chat-messages" class="chat-messages">
+              <div class="bubble assistant">
+                <div class="chat-msg-meta">
+                  <span class="chat-agent-chip">
+                    <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-sparkles" /></svg>
+                    Coordinador UniFlow
+                  </span>
+                </div>
+                <span id="chat-saludo">Hola. Toca cualquiera de las consultas rápidas o escribe tu pregunta escolar.</span>
+              </div>
+            </div>
+
+            <form id="form-chat" class="chat-input-row">
+              <input id="input-chat" type="text" placeholder="Escribe tu consulta escolar aquí..." required />
+              <button id="btn-send-chat" class="navy-pill-btn" type="submit">Enviar</button>
+            </form>
+          </div>
+
+          <details id="acordeon-agentes" class="info-accordion">
+            <summary>
+              <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-cpu" /></svg>
+              ¿Qué hace cada agente y qué trámites están soportados?
+            </summary>
+            <div class="accordion-body">
+              <div class="agent-simple-item">
+                <strong>1. Agente de Control Escolar y Horarios</strong>
+                <p>Consulta tu horario, boletas, créditos reales del kárdex y constancias digitales ($0.00 MXN).</p>
+              </div>
+              <div class="agent-simple-item">
+                <strong>2. Agente de Finanzas y Pagos SPEI</strong> <span class="demo-tag">Modo demostración</span>
+                <p>Muestra tu estado de cuenta y CLABE de 18 dígitos verificada. Los pagos requieren confirmación manual en la pasarela.</p>
+              </div>
+              <div class="agent-simple-item">
+                <strong>3. Agente de Servicio Social Digital</strong>
+                <p>Consulta horas validadas y pendientes. El alumno reporta horas con evidencia; Servicios Escolares valida y libera al llegar a 480 h.</p>
+              </div>
+              <div class="agent-simple-item">
+                <strong>4. Agente de Titulación Directa ($0 Extra)</strong>
+                <p>Verifica egreso real (plan completo), créditos aprobados, pagos conciliados y servicio social liberado.</p>
+              </div>
+
+              <details class="sub-box">
+                <summary class="small-muted" style="cursor:pointer;font-weight:600;">
+                  <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-settings" /></svg>
+                  Panel técnico de IA local
+                </summary>
+                <div style="margin-top:8px;">
+                  <label for="select-modelo-chat" class="small-muted">Motor de IA local:</label>
+                  <select id="select-modelo-chat" class="compact-select" aria-label="Modelo de IA" style="margin:4px 0 8px;width:100%;">
+                    <option value="bonsai-2:2b">Ultra ligero · Bonsai-2 (911 MB)</option>
+                    <option value="qwen2.5:1.5b">Rápido (qwen2.5:1.5b · 986 MB)</option>
+                    <option value="qwen3:4b-instruct">Alta precisión (qwen3:4b-instruct · 2.3 GB)</option>
+                  </select>
+                  <div id="benchmark-box" class="small-muted">Cargando comparativa...</div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <h2 class="sub-heading">Notificaciones Institucionales</h2>
+          <div id="notif-list" class="notif-list" aria-live="polite"></div>
+        </section>
+
+        <!-- VISTA 6: ALTA DE ALUMNO (CONTROL ESCOLAR) -->
+        <section id="view-alta-alumno" class="uni-view staff-view" data-roles="control_escolar coordinacion admin">
+          <div class="bandeja-top-head">
+            <h1 class="uni-section-title">Alta de alumno</h1>
+            <button id="btn-alta-refrescar" class="outline-pill-btn btn-touch-lg" type="button">
+              <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-refresh" /></svg>
+              Actualizar ahora
+            </button>
+          </div>
+          <div class="info-note-card">
+            <strong>Registra a un alumno nuevo</strong>
+            <p>Llena los datos y guarda. Al terminar verás el <strong>NIP inicial</strong> en grande para entregarlo al alumno; podrás copiarlo o imprimir el comprobante.</p>
+          </div>
+          <div id="alta-alumno-resultado" class="resultado-persistente" style="display:none;" role="status" aria-live="polite"></div>
+          <form id="form-alta-alumno" class="soft-card form-grid-lg">
+            <div class="sim-field">
+              <label for="alta-matricula">Matrícula</label>
+              <input id="alta-matricula" type="text" minlength="3" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9_-]{2,29}" placeholder="Ej. UNI-2026-010" required />
+            </div>
+            <div class="sim-field">
+              <label for="alta-nombre">Nombre completo</label>
+              <input id="alta-nombre" type="text" minlength="3" maxlength="120" placeholder="Ej. María Fernanda López Ruiz" required />
+            </div>
+            <div class="sim-field">
+              <label for="alta-carrera">Carrera</label>
+              <input id="alta-carrera" type="text" minlength="3" maxlength="120" placeholder="Ej. Lic. en Administración" required />
+            </div>
+            <div class="sim-field">
+              <label for="alta-cuatri">Cuatrimestre</label>
+              <input id="alta-cuatri" type="number" min="1" max="12" value="1" required />
+            </div>
+            <div class="sim-field">
+              <label for="alta-plantel">Plantel</label>
+              <input id="alta-plantel" type="text" maxlength="80" value="Plantel Central" required />
+            </div>
+            <div class="sim-field">
+              <label for="alta-turno">Turno</label>
+              <select id="alta-turno">
+                <option value="MATUTINO">Matutino</option>
+                <option value="VESPERTINO">Vespertino</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="alta-nip">NIP inicial (4 a 16 letras o números)</label>
+              <input id="alta-nip" type="text" minlength="4" maxlength="16" value="1234" />
+            </div>
+            <div class="alta-actions">
+              <button id="btn-alta-guardar" class="navy-pill-btn btn-touch-lg" type="submit">Guardar alumno</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- VISTA 7: COBRAR EN CAJA (FINANZAS) -->
+        <section id="view-caja" class="uni-view staff-view" data-roles="finanzas coordinacion admin">
+          <div class="bandeja-top-head">
+            <h1 class="uni-section-title">Cobrar en caja</h1>
+            <button id="btn-caja-refrescar" class="outline-pill-btn btn-touch-lg" type="button">
+              <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-refresh" /></svg>
+              Actualizar ahora
+            </button>
+          </div>
+          <div id="caja-aviso" class="info-note-card"></div>
+          <div class="soft-card">
+            <div class="sim-field">
+              <label for="caja-buscar">Buscar alumno por nombre o matrícula</label>
+              <input id="caja-buscar" type="search" placeholder="Ej. matrícula o nombre del alumno" />
+            </div>
+            <div class="sim-field">
+              <label for="caja-alumno">Alumno</label>
+              <select id="caja-alumno"></select>
+            </div>
+            <div id="caja-resumen" class="resultado-persistente" style="display:none;"></div>
+            <div id="caja-form-wrap" style="display:none;">
+              <div class="sim-field">
+                <label for="caja-concepto">Concepto a cobrar</label>
+                <select id="caja-concepto"></select>
+              </div>
+              <div class="sim-field">
+                <label for="caja-metodo">Forma de pago</label>
+                <select id="caja-metodo">
+                  <option value="EFECTIVO">Efectivo</option>
+                  <option value="TARJETA">Tarjeta</option>
+                  <option value="TRANSFERENCIA">Transferencia</option>
+                </select>
+              </div>
+              <div class="sim-field">
+                <label for="caja-monto">Monto a cobrar (MXN)</label>
+                <input id="caja-monto" type="number" step="0.01" min="1" />
+              </div>
+              <div class="sim-field">
+                <label for="caja-observaciones">Observaciones (opcional)</label>
+                <input id="caja-observaciones" type="text" maxlength="200" placeholder="Ej. Pago en ventanilla 2" />
+              </div>
+              <button id="btn-caja-cobrar" class="navy-pill-btn btn-touch-lg full-width" type="button">Registrar cobro y generar recibo</button>
+            </div>
+            <div id="caja-resultado" class="resultado-persistente" style="display:none;" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- VISTA 8: CORTE DEL DÍA (FINANZAS) -->
+        <section id="view-corte" class="uni-view staff-view" data-roles="finanzas coordinacion admin">
+          <div class="bandeja-top-head">
+            <h1 class="uni-section-title">Corte del día</h1>
+            <button id="btn-corte-refrescar" class="outline-pill-btn btn-touch-lg" type="button">
+              <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-refresh" /></svg>
+              Actualizar ahora
+            </button>
+          </div>
+          <div id="corte-aviso" class="info-note-card"></div>
+          <div id="corte-resumen" class="resultado-persistente" style="display:none;"></div>
+          <div class="btn-row" style="margin:12px 0;">
+            <button id="btn-corte-csv" class="outline-pill-btn btn-touch-lg" type="button">
+              <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-download" /></svg>
+              Descargar CSV de ingresos de hoy
+            </button>
+          </div>
+          <div id="corte-operaciones" class="soft-card"></div>
+        </section>
+      </main>
+
+      <!-- MODAL INTERACTIVO -->
+      <div id="uni-modal-overlay" class="modal-overlay" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="modal-header">
+            <h3 id="modal-title">Portal Universitario</h3>
+            <button id="btn-cerrar-modal" class="modal-close" type="button" aria-label="Cerrar">
+              <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-x" /></svg>
+            </button>
+          </div>
+          <div id="modal-body" class="modal-body"></div>
+        </div>
+      </div>
+
+      <!-- HOJA SECUNDARIA "MÁS" DEL MENÚ INFERIOR (MÓVIL) -->
+      <div id="bnav-more-backdrop" class="bnav-sheet-backdrop" aria-hidden="true"></div>
+      <div id="bnav-more-sheet" class="bnav-sheet" role="dialog" aria-modal="true" aria-labelledby="bnav-sheet-title" aria-hidden="true">
+        <div class="bnav-sheet-handle" aria-hidden="true"></div>
+        <div class="bnav-sheet-head">
+          <strong id="bnav-sheet-title">Más opciones</strong>
+          <button id="btn-cerrar-more-sheet" class="bnav-sheet-close" type="button" aria-label="Cerrar menú">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-x" /></svg>
+          </button>
+        </div>
+        <div class="bnav-sheet-list">
+          <button id="btn-sheet-reiniciar" class="bnav-sheet-item reset-only" type="button" style="display:none;">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-rotate-ccw" /></svg>
+            <span>Reiniciar demo desde cero</span>
+          </button>
+          <button class="bnav-sheet-item" data-sheet-nav="view-tramites" data-roles="alumno control_escolar finanzas coordinacion admin" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-folder" /></svg>
+            <span>Mis Trámites (estado y tiempos)</span>
+          </button>
+          <button class="bnav-sheet-item staff-only" data-sheet-nav="view-bandeja" data-roles="rectoria control_escolar finanzas coordinacion admin docente" type="button" style="display:none;">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-inbox" /></svg>
+            <span>Bandeja de Pendientes <span id="badge-pendientes-sheet" class="nav-badge">0</span></span>
+          </button>
+          <button class="bnav-sheet-item" data-sheet-nav="view-constancias" data-roles="alumno control_escolar finanzas coordinacion admin" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-file-check" /></svg>
+            <span>Constancias, Evidencias y Titulación</span>
+          </button>
+          <button class="bnav-sheet-item" data-sheet-nav="view-notificaciones" data-roles="alumno docente control_escolar finanzas coordinacion admin" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-bell" /></svg>
+            <span>Notificaciones Institucionales <span id="badge-notif-sheet" class="nav-badge nav-badge-bell" style="display:none;">0</span></span>
+          </button>
+          <button class="bnav-sheet-item staff-only" data-sheet-nav="view-alta-alumno" data-roles="control_escolar coordinacion admin" type="button" style="display:none;">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-user-plus" /></svg>
+            <span>Alta de alumno</span>
+          </button>
+          <button class="bnav-sheet-item staff-only" data-sheet-nav="view-caja" data-roles="finanzas coordinacion admin" type="button" style="display:none;">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-banknote" /></svg>
+            <span>Cobrar en caja</span>
+          </button>
+          <button class="bnav-sheet-item staff-only" data-sheet-nav="view-corte" data-roles="finanzas coordinacion admin" type="button" style="display:none;">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-bar-chart" /></svg>
+            <span>Corte del día</span>
+          </button>
+          <button id="btn-sheet-monitor" class="bnav-sheet-item staff-only" data-roles="control_escolar finanzas coordinacion admin docente" type="button" style="display:none;">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-building" /></svg>
+            <span>Ir al Monitor de Coordinación</span>
+          </button>
+          <button id="btn-sheet-drawer" class="bnav-sheet-item" type="button">
+            <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-menu" /></svg>
+            <span>Menú lateral y Perfil completo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BARRA INFERIOR (SOLO MÓVIL O MODO APP MÓVIL) -->
+      <nav class="uni-bottom-nav" aria-label="Navegación principal">
+        <button class="bnav-btn" data-view="view-bandeja" data-roles="rectoria" type="button" style="display:none;">
+          <span class="bnav-icon" aria-hidden="true"><svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-pen-tool" /></svg></span>
+          <span class="bnav-label">Firmas <span id="badge-pendientes-rect" class="nav-badge">0</span></span>
+        </button>
+        <button class="bnav-btn active" data-view="view-inicio" data-roles="alumno docente control_escolar finanzas coordinacion admin" type="button">
+          <span class="bnav-icon" aria-hidden="true"><svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-home" /></svg></span>
+          <span class="bnav-label">Inicio</span>
+        </button>
+        <button class="bnav-btn" data-view="view-calificaciones" data-roles="alumno docente control_escolar finanzas coordinacion admin" type="button">
+          <span class="bnav-icon" aria-hidden="true"><svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-file-text" /></svg></span>
+          <span class="bnav-label">Boletas</span>
+        </button>
+        <button class="bnav-btn" data-view="view-finanzas" data-roles="alumno control_escolar finanzas coordinacion admin" type="button">
+          <span class="bnav-icon" aria-hidden="true"><svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-dollar" /></svg></span>
+          <span class="bnav-label">Pagos</span>
+        </button>
+        <button class="bnav-btn" data-view="view-notificaciones" data-roles="alumno docente control_escolar finanzas coordinacion admin" type="button">
+          <span class="bnav-icon" aria-hidden="true"><svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-message-square" /></svg></span>
+          <span class="bnav-label">Chat <span id="badge-notif-nav" class="nav-badge nav-badge-bell" style="display:none;">0</span></span>
+        </button>
+        <button id="btn-bnav-mas" class="bnav-btn bnav-more-btn" data-roles="alumno docente control_escolar finanzas coordinacion admin" type="button" aria-expanded="false" aria-controls="bnav-more-sheet">
+          <span class="bnav-icon" aria-hidden="true"><svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-more" /></svg></span>
+          <span class="bnav-label">Más <span id="badge-pendientes-nav" class="nav-badge" style="display:none;">0</span></span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- PANEL DERECHO: SOLO VISIBLE PARA PERSONAL / ADMIN EN VISTA DIVIDIDA -->
+    <aside id="coord-monitor" class="coord-monitor staff-only" data-roles="control_escolar finanzas coordinacion admin docente" style="display:none;" aria-label="Monitor en Tiempo Real de Coordinación y Servicios Escolares">
+      <div class="coord-header">
+        <div>
+          <div class="coord-kicker">VENTANILLA DIGITAL · COORDINACIÓN Y SERVICIOS ESCOLARES</div>
+          <h2 class="coord-title">Recepción Institucional en Tiempo Real</h2>
+          <div class="coord-live-row">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Acceso autorizado para Personal / Administración</span>
+          </div>
+        </div>
+        <div class="coord-sync-meta">
+          <small>Última actualización</small>
+          <strong id="coord-last-sync">--:--:--</strong>
+        </div>
+      </div>
+
+      <div id="coord-alert-banner" class="coord-alert-banner" style="display:none;"></div>
+
+      <div id="coord-filter-tabs" class="coord-tabs" role="tablist" aria-label="Filtrar por área receptora">
+        <button class="coord-tab-btn active" role="tab" aria-selected="true" data-coord-filter="todos" type="button">Todos</button>
+        <button class="coord-tab-btn" role="tab" aria-selected="false" data-coord-filter="servicio" data-roles="control_escolar finanzas coordinacion admin" type="button">
+          <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-users" /></svg>
+          Servicio Social
+        </button>
+        <button class="coord-tab-btn" role="tab" aria-selected="false" data-coord-filter="finanzas" data-roles="control_escolar finanzas coordinacion admin" type="button">
+          <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-dollar" /></svg>
+          Finanzas SPEI
+        </button>
+        <button class="coord-tab-btn" role="tab" aria-selected="false" data-coord-filter="titulacion" data-roles="control_escolar finanzas coordinacion admin" type="button">
+          <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-graduation-cap" /></svg>
+          Titulación y Constancias
+        </button>
+        <button class="coord-tab-btn admin-only" role="tab" aria-selected="false" data-coord-filter="db" type="button" style="display:none;">
+          <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-database" /></svg>
+          Base de Datos SQL
+        </button>
+      </div>
+
+      <div class="coord-body">
+        <div id="coord-main-panel">
+          <div id="coord-pendientes-panel" class="coord-pendientes-panel"></div>
+
+          <div class="coord-section-label">
+            <span>Expediente en foco en ventanilla</span>
+            <span id="coord-focus-badge" class="coord-focus-badge">—</span>
+          </div>
+          <div id="coord-depto-cards" class="coord-cards-grid"></div>
+
+          <div class="coord-section-label" style="margin-top:14px;" data-roles="control_escolar finanzas coordinacion admin">
+            <span>Bandeja de entrada en tiempo real (bitácora auditada)</span>
+            <span class="small-muted">Registra actor y rol</span>
+          </div>
+          <div id="coord-live-feed" class="coord-feed-list" data-roles="control_escolar finanzas coordinacion admin"></div>
+
+          <div class="coord-section-label" style="margin-top:14px;">
+            <span>Matrícula escolar supervisada</span>
+            <span class="small-muted">Haz clic en un alumno para enfocarlo</span>
+          </div>
+          <div id="coord-tabla-alumnos" class="coord-table-wrap"></div>
+
+          <div id="coord-docente-panel" style="margin-top:14px;"></div>
+          <div id="coord-reportes-panel" style="margin-top:14px;"></div>
+          <div id="coord-bitacora-panel" style="margin-top:14px;" data-roles="control_escolar coordinacion admin"></div>
+        </div>
+
+        <div id="coord-db-panel" class="db-explorer-panel" style="display:none;">
+          <div class="db-meta-bar">
+            <div>
+              <strong>
+                <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-database" /></svg>
+                Base de datos del sistema
+              </strong>
+              <div id="db-meta-info" class="small-muted">Cargando estado de la base de datos...</div>
+            </div>
+            <button id="btn-db-refresh" class="outline-pill-btn" style="padding:5px 11px;font-size:0.74rem;" type="button">
+              <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-refresh" /></svg>
+              Actualizar BD
+            </button>
+          </div>
+
+          <div id="db-tables-list" class="db-tables-pills"></div>
+
+          <form id="form-db-sql" class="db-sql-form">
+            <input id="input-db-sql" type="text" value="SELECT matricula, cuatrimestre, concepto, monto, estado FROM pagos_cuatrimestres ORDER BY matricula, cuatrimestre" placeholder="Escribe una consulta SELECT..." />
+            <button class="navy-pill-btn" style="padding:7px 13px;font-size:0.75rem;" type="submit">
+              <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-play" /></svg>
+              Ejecutar SQL
+            </button>
+          </form>
+          <div class="db-sql-presets">
+            <button class="db-preset-btn" type="button" data-sql="SELECT matricula, nombre, carrera, cuatrimestre_actual, creditos_aprobados, creditos_totales FROM alumnos">Alumnos</button>
+            <button class="db-preset-btn" type="button" data-sql="SELECT matricula, cuatrimestre, monto, estado, clave_rastreo_cep FROM pagos_cuatrimestres WHERE estado != 'PAGADO_CONCILIADO'">Adeudos pendientes</button>
+            <button class="db-preset-btn" type="button" data-sql="SELECT folio, tipo, matricula, emisor, fecha_emision FROM documentos_emitidos ORDER BY id DESC LIMIT 15">Documentos emitidos</button>
+          </div>
+
+          <div id="db-result-info" class="small-muted"></div>
+          <div id="db-table-grid" class="coord-table-wrap db-grid-wrap"></div>
+
+          <details class="sub-box db-new-student-box">
+            <summary style="cursor:pointer;font-weight:700;font-size:0.78rem;color:var(--uni-navy);">
+              <svg class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-user-plus" /></svg>
+              Registrar Nuevo Alumno (sin historial fabricado)
+            </summary>
+            <form id="form-db-nuevo-alumno" class="db-create-form">
+              <input id="db-new-mat" type="text" minlength="3" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9_-]{2,29}" placeholder="Matrícula (ej. UNI-2026-010)" required />
+              <input id="db-new-nombre" type="text" minlength="3" maxlength="120" placeholder="Nombre completo" required />
+              <input id="db-new-carrera" type="text" minlength="3" maxlength="120" placeholder="Carrera (ej. Ing. en Sistemas)" required />
+              <input id="db-new-cuatri" type="number" min="1" max="12" value="1" placeholder="Cuatri" required />
+              <input id="db-new-plantel" type="text" maxlength="80" placeholder="Plantel" value="Plantel Central" required />
+              <select id="db-new-turno" style="padding:6px;border-radius:8px;border:1px solid #cbd5e1;font-size:0.75rem;">
+                <option value="MATUTINO">MATUTINO</option>
+                <option value="VESPERTINO">VESPERTINO</option>
+              </select>
+              <input id="db-new-nip" type="text" minlength="4" maxlength="16" placeholder="NIP inicial" value="1234" required />
+              <button class="navy-pill-btn" style="padding:6px 12px;font-size:0.75rem;" type="submit">Guardar alumno</button>
+            </form>
+          </details>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="/static/app.js?v=11"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {});
+    }
+  </script>
+</body>
+</html>

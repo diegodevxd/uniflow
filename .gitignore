@@ -1,0 +1,37 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+
+# Bases de datos SQLite y sidecars WAL
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Entornos virtuales y cachés de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Datos generados / artefactos de demo
+auditoria_roles/_bd_sucias/
+antespdf/
+despuespdf/
+comprobantes_generados/*
+capturas_*/
+!capturas_uni/.gitkeep
+respaldos/
+*.log
+
+# Material de referencia y PDFs generados
+referencia diseñomovil/
+/*.pdf
+
+# Temporales
+/tmp
+.playwright-mcp/

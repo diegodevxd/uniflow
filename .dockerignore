@@ -1,0 +1,45 @@
+# Entornos virtuales y cachés
+.venv
+__pycache__
+**/__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+
+# Bases de datos y respaldos locales
+*.db
+*.db-*
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Artefactos y datos generados en ejecución
+auditoria_roles/
+antespdf/
+despuespdf/
+comprobantes_generados/
+capturas_*/
+capturas_uni/
+respaldos/
+*.log
+
+# Material de referencia / documentación pesada
+referencia diseñomovil/
+/*.pdf
+
+# Control de versiones y metadatos
+.git
+.gitignore
+.github
+.vscode
+.idea
+
+# Pruebas (no se necesitan dentro de la imagen)
+tests/

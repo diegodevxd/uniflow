@@ -1,0 +1,7 @@
+# Dependencias de ejecución de UniFlow · Sistema Universitario (versiones tomadas de .venv)
+# Generado para el contenedor Docker y como referencia para Vercel.
+fastapi==0.163.2
+uvicorn==0.54.0
+pydantic==2.14.3
+python-multipart==0.0.34
+pymupdf==1.26.7

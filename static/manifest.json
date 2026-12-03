@@ -1,0 +1,9 @@
+{
+  "name": "Sistema Universitario — Servicios Escolares Agénticos",
+  "short_name": "Sistema Universitario",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f9f8",
+  "theme_color": "#06525c",
+  "description": "Sistema cleanroom multi-agente con IA local Ollama para pagos SPEI sin comprobantes físicos, boletas rápidas, servicio social digital y titulación sin pago extra."
+}

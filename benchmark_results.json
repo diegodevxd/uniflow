@@ -1,0 +1,52 @@
+{
+  "generado_en": "2026-11-17 19:25:33",
+  "modelos": [
+    {
+      "modelo": "bonsai-2:2b",
+      "tamano_gb": 0.85,
+      "estado": "Operativo",
+      "tiempo_ms": 13991.5,
+      "tools_invocadas": [
+        "verificar_pagos_sin_comprobante_fisico"
+      ],
+      "muestra_respuesta": "Hola. He consultado tu base de datos. Aquí tienes los detalles de tus pagos sin necesidad de enviar comprobantes físicos:\n\n**Tus datos:**\n- **Matrícula:** UNI-2023-001\n- **Total de cu"
+    },
+    {
+      "modelo": "qwen2.5:1.5b",
+      "tamano_gb": 0.92,
+      "estado": "Operativo",
+      "tiempo_ms": 31655.0,
+      "tools_invocadas": [
+        "verificar_pagos_sin_comprobante_fisico"
+      ],
+      "muestra_respuesta": "¡Hola! Aquí tienes la información que solicitaste sobre tus pagos de cuatrimestres:\n\n- **Total de cuatrimestres pagados**: 8\n- **Cuatrimestres pendientes**: 1\n  - **Cuatrimestre 9*"
+    },
+    {
+      "modelo": "qwen2.5:3b",
+      "tamano_gb": 1.8,
+      "estado": "Operativo",
+      "tiempo_ms": 46163.9,
+      "tools_invocadas": [
+        "verificar_pagos_sin_comprobante_fisico"
+      ],
+      "muestra_respuesta": "El alumno con matrícula 'UNI-2023-001' tiene los siguientes datos de su estado de cuenta:\n\n- Ha pagado todos los cuatrimestres hasta el 8°, con un adeudo pendiente solo por el 9° cuat"
+    },
+    {
+      "modelo": "qwen3:4b-instruct",
+      "tamano_gb": 2.33,
+      "estado": "Operativo",
+      "tiempo_ms": 76125.6,
+      "tools_invocadas": [
+        "verificar_pagos_sin_comprobante_fisico"
+      ],
+      "muestra_respuesta": "Ya verificamos tus pagos sin necesidad de comprobantes físicos.  \n\n**Datos de tu estado de cuenta:**  \n- **Total de cuatrimestres:** 9  \n- **Cuatrimestres pagados:** 8 (con concili"
+    }
+  ],
+  "jev_estado": {
+    "usado": false,
+    "proveedor": "Clasificador Local (Fallback)",
+    "detalle": "Jev no disponible (HTTP 401); usando enrutador local."
+  },
+  "ganador_velocidad_peso": "bonsai-2:2b",
+  "ganador_precision_tools": "qwen3:4b-instruct"
+}

@@ -1,0 +1,117 @@
+{
+  "proyecto": "UniFlow · Sistema Universitario — Sistema Multi-Agente de Servicios Escolares",
+  "presentador": {
+    "nombre": "Alejandro Cruz Hernández",
+    "grupo": "ISC 7A",
+    "matricula_demo": "UNI-2023-001",
+    "materia": "Agentes de IA",
+    "profesor": "Maestro Erick",
+    "fecha": "1 de diciembre de 2026"
+  },
+  "roles": [
+    {
+      "id": "estudiante_1_alejandro",
+      "etiqueta": "Estudiante 1 (Alejandro · UNI-2023-001)",
+      "corto": "Est. 1 (Alejandro)"
+    },
+    {
+      "id": "estudiante_2_carlos",
+      "etiqueta": "Estudiante 2 (Carlos · UNI-2024-003)",
+      "corto": "Est. 2 (Carlos)"
+    },
+    {
+      "id": "servicios_escolares_1_control",
+      "etiqueta": "Servicios Escolares 1 (Control Escolar)",
+      "corto": "SE 1 (Control)"
+    },
+    {
+      "id": "servicios_escolares_2_finanzas",
+      "etiqueta": "Servicios Escolares 2 (Finanzas / SS / Tit.)",
+      "corto": "SE 2 (Finanzas)"
+    }
+  ],
+  "rondas_previas": {
+    "ronda1": {
+      "estudiante_1_alejandro": 3.0,
+      "estudiante_2_carlos": 4.0,
+      "servicios_escolares_1_control": 3.0,
+      "servicios_escolares_2_finanzas": 3.0,
+      "hito": "Auditoría inicial: prototipo sin login ni RBAC, pagos y boletas sin validaciones estrictas."
+    },
+    "ronda2": {
+      "estudiante_1_alejandro": 6.5,
+      "estudiante_2_carlos": 8.0,
+      "servicios_escolares_1_control": 6.5,
+      "servicios_escolares_2_finanzas": 7.0,
+      "hito": "Autenticación PBKDF2, aislamiento por matrícula y Fase 2 de 11 módulos escolares."
+    },
+    "ronda3": {
+      "estudiante_1_alejandro": 8.5,
+      "estudiante_2_carlos": 8.5,
+      "servicios_escolares_1_control": 8.0,
+      "servicios_escolares_2_finanzas": 8.0,
+      "hito": "Endurecimiento financiero (CEP único, montos netos), kárdex real y fuga 0/10 en chat."
+    },
+    "ronda4": {
+      "estudiante_1_alejandro": 9.5,
+      "estudiante_2_carlos": 9.3,
+      "servicios_escolares_1_control": 9.0,
+      "servicios_escolares_2_finanzas": 9.0,
+      "hito": "Boletas inmutables versionadas, cierre no destructivo, horarios/grupos dinámicos (R4b)."
+    },
+    "ronda5": {
+      "estudiante_1_alejandro": 9.5,
+      "estudiante_2_carlos": 9.4,
+      "servicios_escolares_1_control": 8.5,
+      "servicios_escolares_2_finanzas": 9.5,
+      "hito": "Beca 100% saldada (CUBIERTO_POR_BECA), planes sin repetición (320 cr.), fechas ISO y caja propia."
+    }
+  },
+  "ronda6": {
+    "estudiante_1_alejandro": 9.7,
+    "estudiante_2_carlos": 9.6,
+    "servicios_escolares_1_control": 9.0,
+    "servicios_escolares_2_finanzas": 9.5,
+    "hito": "Inscripción por cuatrimestre como fuente única, actas con reapertura autorizada, grupos validados por carrera/plantel/turno y alumna titulada demo."
+  },
+  "ronda7": {
+    "hito": "Ronda 7 corregida (sin re-auditoría técnica): cambio de marca institucional (cero menciones del acrónimo anterior) y ajustes documentales/chat; se abrió paso a auditoría UX con personas reales."
+  },
+  "ux_personas": [
+    {
+      "id": "lupita",
+      "etiqueta": "Lupita (Alumna 3.º, vista celular)",
+      "corto": "Lupita (Cel.)",
+      "ronda1": 6.0,
+      "perfil": "Alumna de 3.er cuatrimestre en celular 390x844."
+    },
+    {
+      "id": "tono",
+      "etiqueta": "Toño (Alumno que trabaja)",
+      "corto": "Toño (Trab.)",
+      "ronda1": 4.5,
+      "perfil": "Alumno trabajador con poco tiempo para trámites presenciales."
+    },
+    {
+      "id": "martha",
+      "etiqueta": "Lic. Martha (Coordinadora, 58 años)",
+      "corto": "Lic. Martha",
+      "ronda1": 3.0,
+      "perfil": "Coordinadora académica de 58 años; prioriza claridad, confirmaciones y bandeja."
+    },
+    {
+      "id": "ramon",
+      "etiqueta": "Don Ramón (Auxiliar Caja/Control, 63 años)",
+      "corto": "Don Ramón",
+      "ronda1": 3.0,
+      "perfil": "Auxiliar de ventanilla/caja de 63 años; requiere letra grande, NIP al alta y corte exacto."
+    }
+  ],
+  "ux_ronda2": {
+    "lupita": 7.5,
+    "tono": 7.0,
+    "martha": 6.5,
+    "ramon": 6.0,
+    "hito": "Firma de Rectoría con PDF bloqueado, bandeja, campana y refresco en 3–5 s, horario Hoy/Mañana, alta con NIP y caja. Pendiente: vista previa de evidencias, botones en todas las tarjetas, corte por método de pago, edición de datos/NIP y chat más compacto en celular."
+  }
+}
